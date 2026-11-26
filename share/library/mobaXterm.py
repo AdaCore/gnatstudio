@@ -1,7 +1,7 @@
 """mobaXterm support
 
 This plugin fixes an issue where GNAT Studio stays stuck
-always-on-top of other windows when running over a remote
+always on top of other windows when running over a remote
 connection via MobaXterm's X server on Windows.
 
 Enable this plugin if you use this setup and experience window
