@@ -36,9 +36,11 @@ def run_test():
     yield wait_until_true(
         lambda: model.get_value(model.get_iter_first(), 0) != "Computing..."
     )
-
+    # Formatting now runs as a command after the snippet is inserted.
+    # Start waiting before accepting the completion to catch its response.
+    formatting = wait_language_server("workspace/executeCommand")
     click_in_tree(pop_tree, path="0", events=double_click_events)
-    yield wait_idle()
+    yield formatting
 
     # Verify that it has been correctly parsed by the aliases plugin
     line = buf.get_chars(buf.at(7, 19), buf.at(25, 1).end_of_line())
