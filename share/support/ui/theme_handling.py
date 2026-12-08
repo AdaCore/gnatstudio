@@ -117,6 +117,7 @@ styles_tokens = [
     "string",
     "number",
     "operator",
+    "decorator",
 ]
 # These are semantic tokens
 
@@ -357,6 +358,9 @@ common_light = {
     "deprecated": ("NONE", transparent, transparent, [], ["TRUE", Color("#808080")]),
     # Dispatching calls
     "function.dispatchingcall": ("ITALIC", Color("#795E26"), transparent),
+    "decorator": ("DEFAULT", black, transparent),
+    # Aspect names
+    "decorator.documentation": ("DEFAULT", Color("#0000e688"), transparent),
 }
 # composit values like `operator.deprecated` are styles and have the
 # following format:
@@ -442,6 +446,9 @@ common_dark = {
         [],
         ["TRUE", Color("#808080")],
     ),
+    "decorator": ("DEFAULT", Rgba(186, 186, 186), transparent),
+    # Aspect names
+    "decorator.documentation": ("DEFAULT", Color("#f07c24"), transparent),
     # Variables, parameters and enums
     "variable": ("DEFAULT", Color("#9CDCFE"), transparent),
     "enummember": ("DEFAULT", Color("#9CDCFE"), transparent),
