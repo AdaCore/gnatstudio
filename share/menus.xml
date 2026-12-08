@@ -330,14 +330,15 @@
          </menu>
       </menu>
 
-      <menu label='_Analyze'>
-
-         <menu label="GNAThub">
-            <menu label='Display GNAThub Analysis' action='gnathub display analysis' optional='true'/>
-            <menu label='Remove GNAThub Database' action='gnathub remove database' optional='true'/>
+      <menu label="GNATDAS">
+         <menu label="GNATtest">
+            <menu label="Generate Unit Test Setup" action="run gnattest on root"/>
+            <menu label="Show not Implemented Tests" action="show not implemented tests"/>
+            <menu label="Open Harness Project"       action="open harness"/>
+            <menu label="Exit from Harness Project"  action="exit harness"/>
          </menu>
 
-         <menu label="Cov_erage">
+         <menu label="GNATcoverage">
             <menu label="GNATcoverage Source Traces" optional="true">
             </menu>
             <menu label="GNATcoverage Binary Traces" optional="true">
@@ -356,6 +357,14 @@
                   action="coverage load data for current file"/>
             <menu label="C_lear Coverage from Memory"
                   action="coverage clear from memory"/>
+         </menu>
+      </menu>
+
+      <menu label='_Analyze'>
+
+         <menu label="GNAThub">
+            <menu label='Display GNAThub Analysis' action='gnathub display analysis' optional='true'/>
+            <menu label='Remove GNAThub Database' action='gnathub remove database' optional='true'/>
          </menu>
 
          <menu label="_Metrics" optional="true">
@@ -377,12 +386,6 @@
                   action="gnatcheck root project recursive" optional='True'/>
             <menu label="Check Root _Project"      action="gnatcheck root project" optional='True'/>
             <menu label="Check Current _File"      action="gnatcheck file" optional='True'/>
-         </menu>
-         <menu label="GNATtest">
-            <menu label="Generate Unit Test Setup" action="run gnattest on root"/>
-            <menu label="Show not Implemented Tests" action="show not implemented tests"/>
-            <menu label="Open Harness Project"       action="open harness"/>
-            <menu label="Exit from Harness Project"  action="exit harness"/>
          </menu>
 
          <separator/>

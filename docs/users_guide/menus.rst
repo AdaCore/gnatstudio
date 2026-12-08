@@ -1015,42 +1015,6 @@ The Analyze Menu
 
 * :menuselection:`Analyze --> GNAThub --> Run...`
 
-.. index:: menu; analyze --> coverage --> gnatcoverage source traces --> select prebuilt runtime
-
-* :menuselection:`Analyze --> Coverage --> GNATcoverage Source Traces --> Select prebuilt runtime`
-
-   Select the .gpr project of an installed  GNATcoverage prebuilt runtime.
-
-.. index:: menu; analyze --> coverage --> show report
-
-* :menuselection:`Analyze --> Coverage --> Show Report`
-
-   Display the coverage report (must load data first)
-
-.. index:: menu; analyze --> coverage --> load data for all projects
-
-* :menuselection:`Analyze --> Coverage --> Load Data for All Projects`
-
-   Load coverage data for all projects
-
-.. index:: menu; analyze --> coverage --> load data for current project
-
-* :menuselection:`Analyze --> Coverage --> Load Data for Current Project`
-
-   Load coverage data for current project
-
-.. index:: menu; analyze --> coverage --> load data for current file
-
-* :menuselection:`Analyze --> Coverage --> Load Data for Current File`
-
-   Load coverage data for current file
-
-.. index:: menu; analyze --> coverage --> clear coverage from memory
-
-* :menuselection:`Analyze --> Coverage --> Clear Coverage from Memory`
-
-   Clear coverage information from memory
-
 .. index:: menu; analyze --> stack analysis --> analyze stack usage
 
 * :menuselection:`Analyze --> Stack Analysis --> Analyze Stack Usage`
@@ -1072,28 +1036,6 @@ The Analyze Menu
 * :menuselection:`Analyze --> Coding Standard --> Check Root Project`
 
    Check coding standard of the root project
-
-.. index:: menu; analyze --> gnattest --> generate unit test setup
-
-* :menuselection:`Analyze --> GNATtest --> Generate Unit Test Setup`
-
-   Run gnattest on root project
-
-.. index:: menu; analyze --> gnattest --> show not implemented tests
-
-* :menuselection:`Analyze --> GNATtest --> Show not Implemented Tests`
-
-.. index:: menu; analyze --> gnattest --> open harness project
-
-* :menuselection:`Analyze --> GNATtest --> Open Harness Project`
-
-   Open harness project for current project
-
-.. index:: menu; analyze --> gnattest --> exit from harness project
-
-* :menuselection:`Analyze --> GNATtest --> Exit from Harness Project`
-
-   Return to user project from current harness project
 
 .. index:: menu; analyze --> documentation --> generate project
 
