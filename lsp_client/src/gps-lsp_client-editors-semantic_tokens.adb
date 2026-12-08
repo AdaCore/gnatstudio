@@ -285,7 +285,7 @@ package body GPS.LSP_Client.Editors.Semantic_Tokens is
    Max_Count_On_Idle : constant := 50000; -- 1000(items) * 5(length)
    --  Maximum tokens parsed in one Idle cycle
 
-   Styles_To_Clear : constant array (1 .. 13) of SemanticTokenTypes :=
+   Styles_To_Clear : constant array (1 .. 14) of SemanticTokenTypes :=
      (1  => namespace,
       2  => class,
       3  => enum,
@@ -298,7 +298,8 @@ package body GPS.LSP_Client.Editors.Semantic_Tokens is
       10 => enumMember,
       11 => a_function,
       12 => modifier,
-      13 => operator);
+      13 => operator,
+      14 => decorator);
    --  Styles that should be removed before applying new highliting
 
    ----------------------

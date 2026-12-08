@@ -132,6 +132,7 @@ text_style_prefs = {
     "constant.numeric": "number",
     "entity.name.operator": "operator",
     "entity.name.deprecated": "deprecated",
+    "entity.other.decorator": "decorator",
 }
 
 
