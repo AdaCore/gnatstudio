@@ -392,6 +392,14 @@ package body VCS2.Commits is
       if Iter /= Null_Iter then
          File := Get_File_From_Node (Self.View.Tree, Iter);
          if File /= No_File then
+            if not GUI_Utils.Check_Tooltip_Area
+               (Self.View.Tree, X, Y, Area)
+            then
+               --  do not show tooltip if cursor is already out of the
+               --  calculated tooltip area
+               return null;
+            end if;
+
             Self.Set_Tip_Area (Area);
             Gtk.Label.VSS_Utils.Gtk_New
               (Label,

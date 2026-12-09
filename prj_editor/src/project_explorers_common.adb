@@ -1031,8 +1031,16 @@ package body Project_Explorers_Common is
       Iter := Self.Tree.Convert_To_Store_Iter (Filter_Iter);
 
       if Iter /= Null_Iter then
-         Area.X := 1; --  Set tooltip area from the line start
-         --               to cover the icon
+         --  Expand tooltip area to entrie tree view row
+         Area.Width  := Area.Width + X;
+         Area.X      := 0;
+         Area.Height := Area.Height + 1;
+
+         if not GUI_Utils.Check_Tooltip_Area (Self.Tree, X, Y, Area) then
+            --  do not show tooltip if cursor is already out of the
+            --  calculated tooltip area
+            return null;
+         end if;
 
          Self.Set_Tip_Area (Area);
          Node_Type := Self.Tree.Get_Node_Type (Iter);

@@ -259,10 +259,20 @@ package body Buffer_Views is
       Area        : Gdk_Rectangle;
       Label       : Gtk_Label;
       Child       : MDI_Child;
-
    begin
       Initialize_Tooltips (Tree, X, Y, Area, Filter_Iter);
       if Filter_Iter /= Null_Iter then
+         --  Expand tooltip area to entrie tree view row
+         Area.Width  := Area.Width + X;
+         Area.X      := 0;
+         Area.Height := Area.Height + 1;
+
+         if not GUI_Utils.Check_Tooltip_Area (Tree, X, Y, Area) then
+            --  do not show tooltip if cursor is already out of the
+            --  calculated tooltip area
+            return null;
+         end if;
+
          Tooltip.Set_Tip_Area (Area);
 
          Child :=

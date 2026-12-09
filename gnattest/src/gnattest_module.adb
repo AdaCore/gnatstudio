@@ -72,6 +72,7 @@ with Sax.Attributes;
 with Src_Editor_Box;
 with Unicode.CES;
 with Xref; use Xref;
+with GUI_Utils;
 
 package body GNATTest_Module is
 
@@ -406,13 +407,21 @@ package body GNATTest_Module is
       X, Y    : Glib.Gint) return Gtk.Widget.Gtk_Widget
    is
       pragma Unreferenced (Widget);
-      Iter  : Gtk_Tree_Iter;
-      Area  : Gdk_Rectangle;
-      Value : Glib.Values.GValue;
+      Iter   : Gtk_Tree_Iter;
+      Area   : Gdk_Rectangle;
+      Value  : Glib.Values.GValue;
    begin
       Initialize_Tooltips (Tooltip.View.Tree_View, X, Y, Area, Iter);
 
       if Iter = Null_Iter then
+         return null;
+      end if;
+
+      if not GUI_Utils.Check_Tooltip_Area
+         (Tooltip.View.Tree_View, X, Y, Area)
+      then
+         --  do not show tooltip if cursor is already out of the
+         --  calculated tooltip area
          return null;
       end if;
 

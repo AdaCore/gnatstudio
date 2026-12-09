@@ -2533,6 +2533,25 @@ package body GUI_Utils is
       end if;
    end Expand_Or_Collapse_Selected_Rows;
 
+------------------------
+-- Check_Tooltip_Area --
+------------------------
+
+   function Check_Tooltip_Area
+     (Tree : not null access Gtk.Tree_View.Gtk_Tree_View_Record'Class;
+      X    : Gint;
+      Y    : Gint;
+      Area : in out Gdk.Rectangle.Gdk_Rectangle) return Boolean is
+   begin
+      Tree.Convert_Bin_Window_To_Widget_Coords
+        (Area.X, Area.Y, Area.X, Area.Y);
+
+      return X >= Area.X
+        and then X <= Area.X + Area.Width
+        and then Y >= Area.Y
+        and then Y <= Area.Y + Area.Height;
+   end Check_Tooltip_Area;
+
    ---------------------------------
    -- Gtk_New_From_Name_And_Label --
    ---------------------------------
