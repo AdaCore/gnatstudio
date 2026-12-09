@@ -1,26 +1,52 @@
-import glob
 import os
 import os_utils
 import re
 import shutil
+from pathlib import Path
 import GPS
 from modules import Module
 
 
-class ExampleAction(GPS.Action):
-    def __init__(self, example_name, directory, gpr_file, readme):
-        """Create an action to load one example in GPS.
+def example_directories():
+    """Yield a '(target, examples directory)' tuple for GNAT installations on PATH."""
 
-        example_name is the name to use for the example,
-        directory is the directory containing the expample project,
-        gpr_file is the project file to load, and
-        readme (if any) the file to edit after project load.
-        """
-        GPS.Action.__init__(self, "open example " + example_name)
+    # Look for a native GNAT installation first
+    native = os_utils.locate_exec_on_path("gnat")
+    if native:
+        yield "", Path(native).absolute().parent.parent / "share" / "examples" / "gnat"
+
+    # Then look for cross-compilers, which may be installed in a
+    # different directory.
+    suffix = "-gnat.exe" if os.name == "nt" else "-gnat"
+    for entry in dict.fromkeys(os.get_exec_path()):
+        bin_dir = Path(entry).absolute()
+        examples = bin_dir.parent / "share" / "examples" / "gnat-cross"
+        if examples.is_dir():
+            for compiler in bin_dir.glob("*" + suffix):
+                if compiler.is_file() and os.access(compiler, os.X_OK):
+                    yield compiler.name[: -len(suffix)], examples
+
+
+def example_title(directory):
+    """Return a suitable title from the example's XML file, or the directory name."""
+
+    xml = directory / (directory.name + ".xml")
+    if xml.is_file():
+        titles = re.findall(r"<title>GNAT &prefix;(.+)</title>", xml.read_text())
+        if len(titles) == 1:
+            return titles[0]
+    return directory.name
+
+
+class ExampleAction(GPS.Action):
+    def __init__(self, target, example_name, gpr_file, copy_name):
+        """Create an action to open a copy of the example project."""
+
+        action_name = f"{target} {example_name}" if target else example_name
+        GPS.Action.__init__(self, "open example " + action_name)
         self.gpr_file = gpr_file
-        self.readme = readme
         self.example_name = example_name
-        self.directory = os.path.normpath(directory)
+        self.copy_name = copy_name
         self.create(
             self.on_activate,
             filter="",
@@ -29,110 +55,70 @@ class ExampleAction(GPS.Action):
         )
 
     def on_activate(self):
-        """Activate the action.
+        """Copy the example, load its project and open its README if present."""
 
-        Ask the user for a destination directory and copy all the files
-        contained in the example project's directory in it.
-        Load the copied project file and display the README, if any.
-        """
-
-        new_proj_dir = str(
+        destination = str(
             GPS.MDI.directory_selector(title="Example destination directory")
         )
-        if not new_proj_dir:
-            # The user has exited the dialog => do nothing
+        if not destination:
             return
 
-        # The example will project will be located in $selected_path/$example
-        new_proj_dir = os.path.join(new_proj_dir, os.path.basename(self.directory))
-
+        source = self.gpr_file.parent
+        copy = Path(destination) / self.copy_name
         try:
-            # Copy the test directory
-            shutil.copytree(self.directory, new_proj_dir)
+            shutil.copytree(source, copy)
         except Exception as e:
-            # An error will be raised if new_proj_dir already exist
             GPS.Console().write("Can't copy the example directory: " + str(e) + "\n")
             return
 
-        new_gpr_file = os.path.join(new_proj_dir, os.path.basename(self.gpr_file))
-        GPS.Project.load(new_gpr_file)
-
-        if self.readme:
-            new_readme_file = os.path.join(new_proj_dir, os.path.basename(self.readme))
-            GPS.EditorBuffer.get(GPS.File(new_readme_file))
+        GPS.Project.load(str(copy / self.gpr_file.name))
+        readme = next(copy.glob("README*"), None)
+        if readme:
+            GPS.EditorBuffer.get(GPS.File(str(readme)))
 
 
 class GNATExamples(Module):
-    def _process_examples_dir(self, submenu_name, example_directory):
-        """Process a directory and place any valid examples found there.
+    def _process_examples_dir(self, target, examples):
+        """Add the installation's projects to its Help submenu."""
 
-        example_directory is the directory in which to look for examples
-        submenu_name is the name of the menu to create beneath
-          Help/GNAT
-        """
-
+        is_native = not target
         actions = []
-        title_regexp = re.compile(r"<title>GNAT \&prefix;(.+)</title>")
 
-        for subdir in glob.glob(os.path.join(example_directory, "*")) + glob.glob(
-            os.path.join(example_directory, "*", "*")
-        ):
-            gprs = glob.glob(os.path.join(subdir, "*.gpr"))
-            if len(gprs) == 1:
-                # There is only one GPR file in this project: we can
-                # create the action that opens this.
+        for directory in (*examples.glob("*"), *examples.glob("*/*")):
+            projects = list(directory.glob("*.gpr"))
 
-                # Find the readme
-                readmes = glob.glob(os.path.join(subdir, "README*"))
-                readme = None
-                if readmes:
-                    readme = readmes[0]
+            # List native examples only if they have exactly one project.
+            # For cross examples, list every project so users can pick a board.
+            if is_native and len(projects) != 1:
+                continue
 
-                # Find the name of the action, attempting to read it in the
-                # xml file
-                name = os.path.basename(subdir)
-                xmlfile = os.path.join(subdir, name + ".xml")
-                if os.path.isfile(xmlfile):
-                    with open(xmlfile, "r") as f:
-                        matches = title_regexp.findall(f.read())
-                        if len(matches) == 1:
-                            name = matches[0]
-                actions.append(ExampleAction(name, subdir, gprs[0], readme))
-        # sort the actions, and create the menus
-        actions.sort(key=lambda x: x.example_name)
+            for project in projects:
+                if len(projects) == 1:
+                    name = example_title(directory)
+                    copy_name = directory.name
+                else:
+                    # Give each board its own copy under the selected destination.
+                    # For 'text_processor/text_processor_stm32f4.gpr', both
+                    # the menu entry and the copy directory are named
+                    # 'text_processor_stm32f4'.
+                    name = copy_name = project.stem
+                actions.append(ExampleAction(target, name, project, copy_name))
 
-        ref_menu = ""
-        for a in actions:
-            menu_name = "/Help/GNAT/Examples/{}/{}".format(submenu_name, a.example_name)
-            a.menu(menu_name, ref_menu)
-            ref_menu = menu_name
+        submenu = (target or "Native").replace("_", "__")
+        for action in sorted(actions, key=lambda a: a.example_name):
+            label = action.example_name.replace("_", "__")
+            action.menu(f"/Help/GNAT/Examples/{submenu}/{label}")
 
     def _populate_menu(self):
         """Populate the Help menu with the GNAT examples"""
 
-        # For now, we look for the location of "gnat" from the PATH.
-        # TODO: get the path from toolchains, if any (this requires
-        # exposing the toolchains API to Python, or providing another
-        # high-level service).
-
-        # Create the native examples menu, if any
-        if "gnat" not in self.menus_created_for_compiler:
-            self.menus_created_for_compiler.append("gnat")
-
-            gnat = os_utils.locate_exec_on_path("gnat")
-            examples_root = os.path.join(
-                os.path.dirname(gnat), "..", "share", "examples", "gnat"
-            )
-            self._process_examples_dir("Native", examples_root)
-
-        # TODO: support cross gnat. Right now the examples that ship with
-        # the cross compilers require massaging with a Makefile, and therefore
-        # are not suited to GPS integration.
+        for target, examples in example_directories():
+            if target not in self.menus_created:
+                self._process_examples_dir(target, examples)
+                self.menus_created.add(target)
 
     def setup(self):
-        self.menus_created_for_compiler = []
-        # The list of menu paths that have already been created
-
+        self.menus_created = set()
         self._populate_menu()
 
     def project_view_changed(self):
