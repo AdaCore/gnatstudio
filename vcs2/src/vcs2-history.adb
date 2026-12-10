@@ -76,6 +76,7 @@ with VCS2.Diff;
 with VCS2.Engines;        use VCS2.Engines;
 with VCS2.Views;          use VCS2.Views;
 with Gtk.Paned;           use Gtk.Paned;
+with GUI_Utils;
 
 package body VCS2.History is
    pragma Warnings (Off);
@@ -499,6 +500,14 @@ package body VCS2.History is
       Initialize_Tooltips (Tooltip.History.Tree, X, Y, Area, Iter);
 
       if Iter /= Null_Iter then
+         if not GUI_Utils.Check_Tooltip_Area
+            (Tooltip.History.Tree, X, Y, Area)
+         then
+            --  do not show tooltip if cursor is already out of the
+            --  calculated tooltip area
+            return null;
+         end if;
+
          Tooltip.Set_Tip_Area (Area);
          Gtk_New_Vbox (Box);
          declare

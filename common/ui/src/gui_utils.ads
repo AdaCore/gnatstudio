@@ -34,6 +34,7 @@ with Glib.Menu; use Glib.Menu;
 
 with Gdk.Event;
 with Gdk.Types;
+with Gdk.Rectangle;
 with Gdk.RGBA;
 
 with Gtk.Accel_Group;
@@ -553,6 +554,19 @@ package GUI_Utils is
    --
    --  Limitations:
    --     Radio buttons not supported,
+
+   function Check_Tooltip_Area
+     (Tree : not null access Gtk.Tree_View.Gtk_Tree_View_Record'Class;
+      X    : Gint;
+      Y    : Gint;
+      Area : in out Gdk.Rectangle.Gdk_Rectangle) return Boolean;
+   --  @return True if (X, Y) lies inside Area, meaning a tooltip can be shown.
+   --  @param Tree The tree view used to convert coordinates.
+   --  @param X Horizontal coordinate relative to the Tree widget.
+   --  @param Y Vertical coordinate relative to the Tree widget.
+   --  @param Area Rectangle in Bin_Window coordinates (e.g., from
+   --    Get_Cell_Area). Converted to Tree widget coordinates on
+   --    return, matching Set_Tip_Area.
 
    ------------
    -- Events --

@@ -2222,9 +2222,21 @@ package body Bookmark_Views is
       Label       : Gtk_Label;
    begin
       Tooltips.Initialize_Tooltips (Tree, X, Y, Area, Filter_Iter);
-      Tooltip.Set_Tip_Area (Area);
 
       if Filter_Iter /= Null_Iter then
+         --  Expand tooltip area to entrie tree view row
+         Area.Width  := Area.Width + X;
+         Area.X      := 0;
+         Area.Height := Area.Height + 1;
+
+         if not GUI_Utils.Check_Tooltip_Area (Tree, X, Y, Area) then
+            --  do not show tooltip if cursor is already out of the
+            --  calculated tooltip area
+            return null;
+         end if;
+
+         Tooltip.Set_Tip_Area (Area);
+
          Data :=
            Tree.Get_Data
              (Store_Iter => Tree.Convert_To_Store_Iter (Filter_Iter));

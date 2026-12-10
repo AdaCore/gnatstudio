@@ -157,6 +157,17 @@ package body Clipboard_Views is
    begin
       Initialize_Tooltips (Tree, X, Y, Area, Iter);
       if Iter /= Null_Iter then
+         --  Expand tooltip area to entrie tree view row
+         Area.Width  := Area.Width + X;
+         Area.X      := 0;
+         Area.Height := Area.Height + 1;
+
+         if not GUI_Utils.Check_Tooltip_Area (Tree, X, Y, Area) then
+            --  do not show tooltip if cursor is already out of the
+            --  calculated tooltip area
+            return null;
+         end if;
+
          Tooltip.Set_Tip_Area (Area);
 
          Selected := Integer (Get_Int (Model, Iter, 2));

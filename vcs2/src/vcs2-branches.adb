@@ -1157,6 +1157,13 @@ package body VCS2.Branches is
       Initialize_Tooltips (Tree, X, Y, Area, Filter_Iter);
       Iter := Tree.Convert_To_Store_Iter (Filter_Iter);
       if Iter /= Null_Iter then
+
+         if not GUI_Utils.Check_Tooltip_Area (Tree, X, Y, Area) then
+            --  do not show tooltip if cursor is already out of the
+            --  calculated tooltip area
+            return null;
+         end if;
+
          Self.Set_Tip_Area (Area);
          Gtk_New (Label, Tree.Model.Get_String (Iter, Column_Name));
          Label.Ref_Sink;
