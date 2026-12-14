@@ -515,7 +515,7 @@ class GNATfuzzPlugin(Module):
             X("name").children("gnatdas/html/gnatfuzz/gnatfuzz_part.html"),
             X("descr").children("GNATfuzz User's Guide"),
             X("category").children("Tools"),
-            X("menu", before="About").children("/Help/Tools/GNATfuzz User's Guide"),
+            X("menu", before="About").children("/Help/GNATDAS/GNATfuzz User's Guide"),
         ),
     ]
 
@@ -546,7 +546,7 @@ class GNATfuzzPlugin(Module):
             filter=self.not_harness_project,
             category="GNATfuzz",
             name="gnatfuzz analyze project workflow",
-            menu="/GNATfuzz/Analyze Project",
+            menu="/GNATDAS/GNATfuzz/Analyze Project",
             before=ref_menu,
         )
         make_interactive(
@@ -554,7 +554,7 @@ class GNATfuzzPlugin(Module):
             filter=self.not_harness_project,
             category="GNATfuzz",
             name="gnatfuzz analyze file workflow",
-            menu="/GNATfuzz/Analyze File",
+            menu="/GNATDAS/GNATfuzz/Analyze File",
             before=ref_menu,
         )
         make_interactive(
@@ -567,7 +567,7 @@ class GNATfuzzPlugin(Module):
             filter=self.is_harness_project,
             category="GNATfuzz",
             name="gnatfuzz fuzz workflow",
-            menu="/GNATfuzz/Start\\/Stop Fuzzing Session",
+            menu="/GNATDAS/GNATfuzz/Start\\/Stop Fuzzing Session",
             before=ref_menu,
         )
         make_interactive(
@@ -575,7 +575,7 @@ class GNATfuzzPlugin(Module):
             filter=self.is_harness_project,
             category="GNATfuzz",
             name="gnatfuzz switch to user project",
-            menu="/GNATfuzz/Switch to User Project",
+            menu="/GNATDAS/GNATfuzz/Switch to User Project",
             before=ref_menu,
         )
 

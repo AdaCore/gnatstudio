@@ -2,10 +2,12 @@
 or libraries found on the GPR_PROJECT_PATH
 """
 
+from itertools import groupby
 import os
 import os_utils
 import GPS
 from modules import Module
+
 
 # The known doc entries.
 # This is a dictionary indexed by the name of the base executable.
@@ -25,16 +27,13 @@ from modules import Module
 _DOC_ENTRIES = {
     # gnatdoc
     "gnatdoc": {
-        "GNATdoc User's Guide": (
-            "gnatdoc/html/users_guide/index.html",
-            "Tools/"
-        )
+        "GNATdoc User's Guide": ("gnatdoc/html/users_guide/index.html", "Tools/")
     },
     # GPRbuild
     "gprbuild": {
         "GPRbuild and GPR Companion Tools User's Guide": (
             "gprbuild/html/gprbuild_ug.html",
-            "Tools/"
+            "Tools/",
         )
     },
     "gnatls": {
@@ -92,9 +91,7 @@ _DOC_ENTRIES = {
         "GNATmetrics User's Guide": ("gnatsas/gnatmetrics/html/index.html", "GNATSAS/")
     },
     # GNATstack
-    "gnatstack": {
-        "GNATstack User's Guide": ("gnatstack/html/index.html", "Tools/")
-    },
+    "gnatstack": {"GNATstack User's Guide": ("gnatstack/html/index.html", "Tools/")},
     # Spark2c
     "c-gcc": {
         "SPARK to C User's Guide Supplement": (
@@ -105,27 +102,18 @@ _DOC_ENTRIES = {
     # AWS
     "awsres": {"AWS: The Ada Web Server": ("aws/index.html", "Tools/")},
     "templates2ada": {
-        "Templates Parser: A template engine": (
-            "templates_parser/index.html",
-            "Tools/"
-        )
+        "Templates Parser: A template engine": ("templates_parser/index.html", "Tools/")
     },
     # AJIS
     "ada2java": {
-        "GNAT Ada-Java Interfacing Suite User's Guide": (
-            "html/ajis_ug.html",
-            "Tools/"
-        )
+        "GNAT Ada-Java Interfacing Suite User's Guide": ("html/ajis_ug.html", "Tools/")
     },
 }
 
 _GPR_DOC_ENTRIES = {
     # libadalang
     "libadalang.gpr": {
-        "Libadalang User Manual": (
-            "libadalang/html/index.html",
-            "Tools/"
-        )
+        "Libadalang User Manual": ("libadalang/html/index.html", "Tools/")
     },
 }
 
@@ -203,9 +191,7 @@ class GNATMenus(Module):
 
                     for file in html_files:
                         path = os.path.realpath(
-                            os.path.join(
-                                os.path.dirname(ex), "..", "doc", file
-                            )
+                            os.path.join(os.path.dirname(ex), "..", "doc", file)
                         )
                         if os.path.isfile(path):
                             action = HTMLAction(
@@ -214,7 +200,19 @@ class GNATMenus(Module):
                             help_actions.append(action)
                             break
 
-        help_actions.sort(key=lambda x: x.menu_path)
+        def sort_key(action):
+            """
+            Alphanumeric sort by splitting the string in multiple words.
+            """
+            parts = []
+            for is_number, chars in groupby(
+                action.menu_path.lower(), key=str.isdecimal
+            ):
+                part = "".join(chars)
+                parts.append((0, -int(part)) if is_number else (1, part))
+            return parts
+
+        help_actions.sort(key=sort_key)
 
         for a in help_actions:
             a.menu(a.menu_path, ref="About", add_before=False)

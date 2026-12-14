@@ -15,14 +15,14 @@ in all object and executable directories specified
 the project hierarchy.
 
 To use GNATcoverage with binary traces, click on the
-Analyze/Coverage/GNATcoverage Binary Traces/Run all actions menu.
+GNATDAS/Coverage/GNATcoverage Binary Traces/Run all actions menu.
 The following steps will be performed:
   1 - Build the executable using the standard mecanism
   2 - Run it to produce the trace file
   5 - Produce a coverage report
 
 To use GNATcoverage with source traces (instrumentation), click on the
-Analyze/Coverage/GNATcoverage Source Traces/Run all actions menu or the
+GNATDAS/Coverage/GNATcoverage Source Traces/Run all actions menu or the
 'Run GNATcov' button, which is added to the main toolbar when the plugin is
 enabled.
 The following steps will be performed:
@@ -33,7 +33,7 @@ The following steps will be performed:
   5 - launch a first analysis using the menu
 
 All these steps can be executed independently via the menu
-Analyze/Coverage/GNATcoverage source traces.
+GNATDAS/Coverage/GNATcoverage source traces.
 
 You can also select a prebuilt runtime, that will be saved in GNATstudio
 history, for later reuse.
@@ -63,7 +63,7 @@ import workflows.promises as promises
 import workflows
 
 
-PLUGIN_MENU = "/Analyze/Coverage/GNATcoverage"
+PLUGIN_MENU = "/GNATDAS/GNATcoverage/GNATcoverage"
 
 BINARY_TRACES_MENU = PLUGIN_MENU + " Binary Traces"
 SOURCE_TRACES_MENU = PLUGIN_MENU + " Source Traces"
@@ -653,7 +653,9 @@ class GNATcovPlugin(Module):
             X("name").children(gnatcov_doc_index),
             X("descr").children("GNATcoverage User's Guide"),
             X("category").children("GNATcoverage"),
-            X("menu", before="About").children("/Help/Tools/GNATcoverage User's Guide"),
+            X("menu", before="About").children(
+                "/Help/GNATDAS/GNATcoverage User's Guide"
+            ),
         ),
     ]
 

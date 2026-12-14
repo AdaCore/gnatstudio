@@ -923,7 +923,10 @@ package body Help_Module is
            (if CodePeer.Is_GNATSAS
             then Locate_On_Path ("gnatsas")
             else Locate_On_Path ("codepeer")),
-         2 => Locate_On_Path ("gnatprove"));
+         2 => Locate_On_Path ("gnatprove"),
+         3 => Locate_On_Path ("gnatcov"),
+         4 => Locate_On_Path ("gnatfuzz"),
+         5 => Locate_On_Path ("gnattest"));
       About_File          : constant Virtual_File :=
         Create_From_Dir
           (Get_System_Dir (Kernel), "/share/gnatstudio/about.txt");

@@ -1337,15 +1337,17 @@ XML = (
     <name>gnatdas/html/gnattest/gnattest_part.html</name>
     <descr>GNATtest User's Guide</descr>
     <category>Tools</category>
-    <menu>/Help/Tools/GNATtest User's Guide</menu>
+    <menu>/Help/GNATDAS/GNATtest User's Guide</menu>
   </documentation_file>
 </gnattest>
 """
 )
 
-bin_dir = os.path.dirname(locate_exec_on_path("gnattest"))
+gnattest = locate_exec_on_path("gnattest")
+bin_dir = os.path.dirname(gnattest)
 GPS.parse_xml(XML.format(prefix=os.path.dirname(bin_dir)))
 
-# We create the Build Targets related to GNATtest when GNAT Studio is launched.
-# Afterwards we only update the visibility of the affected Build Targets
+# We create the Build Targets related to GNATtest when GNAT Studio is
+# launched. Afterwards we only update the visibility of the affected
+# Build Targets
 create_workflow_build_targets()
