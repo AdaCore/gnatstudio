@@ -68,8 +68,6 @@ PLUGIN_MENU = "/GNATDAS/GNATcoverage/GNATcoverage"
 BINARY_TRACES_MENU = PLUGIN_MENU + " Binary Traces"
 SOURCE_TRACES_MENU = PLUGIN_MENU + " Source Traces"
 
-TOOL_VERSION_REGEXP = re.compile(r"[a-zA-Z\s]+ ([0-9]*)\.?([0-9]*w?)")
-
 RUNTIME_PATH_HIST_KEY = "gnatcov-prebuilt-runtime-path"
 
 # Names for each for the source instrumentation based build targets
@@ -840,7 +838,7 @@ class GNATcovPlugin(Module):
         Return None if we fail to detect the version.
         """
         out = cls.run_tool_version(exe)
-        pattern = re.escape(product_name) + r" ([0-9]+)\.[0-9]+w? \([0-9]{8}\)"
+        pattern = re.escape(product_name) + r" ([0-9]+)\.[0-9]+(?:w|rc)? \([0-9]{8}\)"
         m = re.search(pattern, out)
         if m is None:
             return None

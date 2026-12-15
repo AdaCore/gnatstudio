@@ -33,7 +33,7 @@ last_gnattest = {
 }
 
 
-TOOL_VERSION_REGEXP = re.compile(r"[a-zA-Z\s]+ ([0-9]*)\.?([0-9]*w?)")
+TOOL_VERSION_REGEXP = re.compile(r"[a-zA-Z\s]+ ([0-9]*)\.?([0-9]*(?:w|rc)?)")
 
 BUILD_AND_RUN_TESTS_TARGET_NAME = "Build & Run Test Driver"
 
