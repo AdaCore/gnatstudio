@@ -706,13 +706,12 @@ package body GPS.Kernel.MDI is
          Module : constant Module_ID := Get_Module_From_Child (Child);
       begin
          if Module /= null then
-            return
-              Save_Function
-                (Module,
-                 GObject (Get_Widget (Child)),
-                 Mode         => Action,
-                 Single_Child => Children'Length = 1,
-                 Force        => Force);
+            return Save_Function
+                     (Module,
+                      GObject (Get_Widget (Child)),
+                      Mode         => Action,
+                      Single_Child => Children'Length = 1,
+                      Force        => Force);
          else
             return True;
          end if;
@@ -2175,8 +2174,7 @@ package body GPS.Kernel.MDI is
    is
       use type Ada.Tags.Tag;
    begin
-      return
-        Right.all'Tag = MDI_Location_Marker_Data'Tag
+      return Right.all'Tag = MDI_Location_Marker_Data'Tag
         and then Left.Title = MDI_Location_Marker_Data (Right.all).Title;
    end Similar;
 
@@ -2221,9 +2219,8 @@ package body GPS.Kernel.MDI is
       JSON   : JSON_Value := JSON_Null) return Location_Marker is
    begin
       if Load /= null and then Load.Tag.all = "mdi_marker" then
-         return
-           Create_MDI_Marker
-             (Module.Get_Kernel, Get_Attribute_S (Load, "title"));
+         return Create_MDI_Marker
+                  (Module.Get_Kernel, Get_Attribute_S (Load, "title"));
 
       elsif JSON /= JSON_Null
         and then JSON.Has_Field ("tag")
@@ -3017,8 +3014,7 @@ package body GPS.Kernel.MDI is
         VSS.Characters.Latin.Line_Feed;
 
    begin
-      return
-        "<b>Absolute directory:</b>"
+      return "<b>Absolute directory:</b>"
         & LF
         & GNATCOLL.VFS.VSS_Utils.Full_Name (Directory)
         & LF
@@ -3087,8 +3083,7 @@ package body GPS.Kernel.MDI is
            (if With_VCS then Get_VCS else VSS.Strings.Empty_Virtual_String);
 
       begin
-         return
-           GNATCOLL.VFS.VSS_Utils.Base_Name (File)
+         return GNATCOLL.VFS.VSS_Utils.Base_Name (File)
            & LF
            & "<b>Absolute:</b>"
            & LF
