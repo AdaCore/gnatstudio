@@ -515,7 +515,7 @@ class GNATfuzzPlugin(Module):
             X("name").children("gnatdas/html/gnatfuzz/gnatfuzz_part.html"),
             X("descr").children("GNATfuzz User's Guide"),
             X("category").children("Tools"),
-            X("menu", before="About").children("/Help/GNATDAS/GNATfuzz User's Guide"),
+            X("menu", before="Tools").children("/Help/GNATDAS/GNATfuzz User's Guide"),
         ),
     ]
 

@@ -651,7 +651,7 @@ class GNATcovPlugin(Module):
             X("name").children(gnatcov_doc_index),
             X("descr").children("GNATcoverage User's Guide"),
             X("category").children("GNATcoverage"),
-            X("menu", before="About").children(
+            X("menu", before="Tools").children(
                 "/Help/GNATDAS/GNATcoverage User's Guide"
             ),
         ),
