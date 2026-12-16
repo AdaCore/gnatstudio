@@ -1337,7 +1337,7 @@ XML = (
     <name>gnatdas/html/gnattest/gnattest_part.html</name>
     <descr>GNATtest User's Guide</descr>
     <category>Tools</category>
-    <menu>/Help/GNATDAS/GNATtest User's Guide</menu>
+    <menu before="Tools">/Help/GNATDAS/GNATtest User's Guide</menu>
   </documentation_file>
 </gnattest>
 """
